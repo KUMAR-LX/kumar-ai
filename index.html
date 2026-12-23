@@ -4,39 +4,54 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.json">
 <title>Kumar AI</title>
 <style>
-:root{color-scheme:light dark;--bg:#fff;--fg:#111;--box:#eee}
-@media(prefers-color-scheme:dark){:root{--bg:#111;--fg:#eee;--box:#262626}}
+:root{color-scheme:dark;--bg:#0d0f17;--card:#181b27;--line:#2b3042;--fg:#eef0f7;--dim:#9aa1b8;--grad:linear-gradient(135deg,#7c5cff,#2dd4ff)}
+*{box-sizing:border-box}
 html,body{height:100%;margin:0}
-body{display:flex;flex-direction:column;background:var(--bg);color:var(--fg);font:16px -apple-system,sans-serif;box-sizing:border-box;padding:env(safe-area-inset-top) 10px env(safe-area-inset-bottom)}
-header,form{display:flex;gap:6px;padding:8px 0}
-select,input,button{font:16px inherit;font-size:16px;padding:10px;border-radius:10px;border:1px solid #888;background:var(--box);color:var(--fg)}
-input,select{flex:1;min-width:0}
-#chat{flex:1;overflow-y:auto}
-.m{white-space:pre-wrap;padding:10px;border-radius:12px;margin:6px 0;background:var(--box)}
-.u{margin-left:15%;background:#2563eb;color:#fff}
-#status{font-size:13px;opacity:.7}
+body{background:var(--bg);color:var(--fg);font:16px -apple-system,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+#app{height:100%;max-width:720px;margin:auto;display:flex;flex-direction:column;padding:0 14px}
+header{display:flex;align-items:center;gap:10px;padding:12px 0}
+.logo{width:40px;height:40px;border-radius:12px;background:var(--grad);display:grid;place-items:center;font-weight:700;font-size:20px}
+h1{font-size:18px;margin:0;flex:1}
+button,select,input{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:999px;outline:none}
+button,select{padding:10px 14px}
+button:disabled{opacity:.4}
+.row{display:flex;gap:8px}
+#model{flex:1;min-width:0}
+#load,#send{background:var(--grad);border:0;font-weight:600}
+#status{font-size:13px;color:var(--dim);text-align:center;padding:8px}
+#chat{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:8px 0}
+#chat:empty::before{content:"Namaste! 👋\A Main Kumar AI hoon.\A Start dabao, phir likho ya bolo.";white-space:pre;text-align:center;margin:auto;color:var(--dim);line-height:2}
+.m{white-space:pre-wrap;overflow-wrap:anywhere;max-width:85%;align-self:flex-start;padding:11px 14px;border-radius:18px 18px 18px 4px;background:var(--card);border:1px solid var(--line);line-height:1.5}
+.u{align-self:flex-end;background:var(--grad);border:0;border-radius:18px 18px 4px 18px}
+form{display:flex;gap:8px;padding:10px 0}
+#text{flex:1;min-width:0;padding:12px 16px}
+#lang,#mic,#send{flex:none}
+#lang{padding:10px 8px}
 </style>
 </head>
 <body>
-<header>
+<div id="app">
+<header><div class="logo">K</div><h1>Kumar AI</h1><button id="clear">Saaf</button></header>
+<div class="row">
 <select id="model">
 <option value="gemma3-1b-it-q4f16_1-MLC">Gemma 3 1B (behtar)</option>
 <option value="Qwen3-0.6B-q4f16_1-MLC">Qwen 0.6B (halka)</option>
 </select>
 <button id="load">Start</button>
-<button id="clear">Saaf</button>
-</header>
-<div id="status">Pehli baar Wi-Fi ON rakho aur Start dabao.</div>
+</div>
+<div id="status">Pehli baar net ON rakho aur Start dabao.</div>
 <div id="chat"></div>
 <form id="form">
-<input id="text" placeholder="Likho ya keyboard mic se bolo" autocomplete="off">
-<button id="send" disabled>➤</button>
-<select id="lang" style="flex:0"><option value="hindi">हि</option><option value="english">EN</option></select>
+<select id="lang"><option value="hindi">हि</option><option value="english">EN</option></select>
+<input id="text" placeholder="Message likho..." autocomplete="off">
 <button type="button" id="mic" disabled>🎤</button>
+<button id="send" disabled>➤</button>
 </form>
+</div>
 <script type="module" src="app.js"></script>
 </body>
 </html>
