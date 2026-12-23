@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json">
+<title>Kumar AI</title>
+<style>
+:root{color-scheme:light dark;--bg:#fff;--fg:#111;--box:#eee}
+@media(prefers-color-scheme:dark){:root{--bg:#111;--fg:#eee;--box:#262626}}
+html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;background:var(--bg);color:var(--fg);font:16px -apple-system,sans-serif;box-sizing:border-box;padding:env(safe-area-inset-top) 10px env(safe-area-inset-bottom)}
+header,form{display:flex;gap:6px;padding:8px 0}
+select,input,button{font:16px inherit;font-size:16px;padding:10px;border-radius:10px;border:1px solid #888;background:var(--box);color:var(--fg)}
+input,select{flex:1;min-width:0}
+#chat{flex:1;overflow-y:auto}
+.m{white-space:pre-wrap;padding:10px;border-radius:12px;margin:6px 0;background:var(--box)}
+.u{margin-left:15%;background:#2563eb;color:#fff}
+#status{font-size:13px;opacity:.7}
+</style>
+</head>
+<body>
+<header>
+<select id="model">
+<option value="gemma3-1b-it-q4f16_1-MLC">Gemma 3 1B (behtar)</option>
+<option value="Qwen3-0.6B-q4f16_1-MLC">Qwen 0.6B (halka)</option>
+</select>
+<button id="load">Start</button>
+<button id="clear">Saaf</button>
+</header>
+<div id="status">Pehli baar Wi-Fi ON rakho aur Start dabao.</div>
+<div id="chat"></div>
+<form id="form">
+<input id="text" placeholder="Likho ya keyboard mic se bolo" autocomplete="off">
+<button id="send" disabled>➤</button>
+<select id="lang" style="flex:0"><option value="hindi">हि</option><option value="english">EN</option></select>
+<button type="button" id="mic" disabled>🎤</button>
+</form>
+<script type="module" src="app.js"></script>
+</body>
+</html>
