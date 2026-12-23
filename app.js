@@ -2,6 +2,7 @@ import { CreateMLCEngine } from "https://cdn.jsdelivr.net/npm/@mlc-ai/web-llm@0.
 
 import { pipeline, env } from "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1/dist/transformers.min.js";
 env.allowLocalModels = false;
+env.backends.onnx.wasm.numThreads = 1;
 
 const $ = id => document.getElementById(id);
 const SYSTEM = "Your name is Kumar. You are a personal assistant. Reply in the user's language: English for English, Hindi in Devanagari for Hindi or Hinglish. Keep answers short. You are offline, so say so if asked for live news or weather.";
@@ -38,9 +39,13 @@ $("load").onclick = async () => {
     });
     $("send").disabled = false;
     $("status").textContent = "Sunne wala model load ho raha hai...";
-    ears ||= await pipeline("automatic-speech-recognition", "Xenova/whisper-base", { dtype: "q8", device: "wasm" });
-    $("mic").disabled = false;
-    $("status").textContent = "Taiyaar. Ab net band kar sakte ho.";
+    try {
+      ears ||= await pipeline("automatic-speech-recognition", "Xenova/whisper-tiny", { dtype: "q8", device: "wasm" });
+      $("mic").disabled = false;
+      $("status").textContent = "Taiyaar. Ab net band kar sakte ho.";
+    } catch {
+      $("status").textContent = "Chat taiyaar hai. Memory kam hai, isliye bolne ke liye keyboard ka mic use karo.";
+    }
   } catch (e) {
     $("status").textContent = "Error: " + e.message;
   }

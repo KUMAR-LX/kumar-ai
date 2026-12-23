@@ -1,4 +1,4 @@
-const CACHE = "kumar-v3";
+const CACHE = "kumar-v4";
 const FILES = ["./", "index.html", "app.js", "manifest.json",
   "https://cdn.jsdelivr.net/npm/@mlc-ai/web-llm@0.2.89/lib/index.js",
   "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1/dist/transformers.min.js"];
